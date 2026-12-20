@@ -1,6 +1,6 @@
 # k-datafile-edi
 
-K1937 · 电子业务单据 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1937 · 电子业务单据 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 X12 EDI 电子业务单据段解析器，按 "~" 切分交换段并严格校验 ISA 信封起止 (ISA...IEA) 与段计数，截断时报告最后有效段。
 
@@ -11,7 +11,7 @@ X12 EDI 电子业务单据段解析器，按 "~" 切分交换段并严格校验 
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import datafile_edi;`：
 
 ```sh
-k add kense-labs/k-datafile-edi --version "^0.1.0"
+k add kense-labs/k-datafile-edi --version "^0.1.1"
 k lock
 k audit
 ```
