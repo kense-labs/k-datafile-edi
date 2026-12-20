@@ -1,7 +1,7 @@
 namespace datafile_edi;
 
 import std;
-import .internal.core;
+import .internal.datafile_edi_core;
 
 struct EdiEnvelope {
     ok:               bool = false,
@@ -18,7 +18,7 @@ fn edi_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn read_segments(doc: const u8[:]) -> EdiEnvelope {
-    if !core::starts_at(doc, 0, "ISA*") {
+    if !datafile_edi_core::starts_at(doc, 0, "ISA*") {
         return EdiEnvelope { ok: false, rc: 1, last_good_offset: 0, .. };
     }
     var pos:       i64 = 0;
@@ -26,7 +26,7 @@ fn read_segments(doc: const u8[:]) -> EdiEnvelope {
     var last_good: i64 = 0;
     var has_iea = false;
     while pos < doc.len {
-        if core::starts_at(doc, pos, "IEA*") { has_iea = true; }
+        if datafile_edi_core::starts_at(doc, pos, "IEA*") { has_iea = true; }
         var end_p = pos;
         while end_p < doc.len && doc[end_p] != 126 { end_p += 1; } // '~'
         if end_p >= doc.len {

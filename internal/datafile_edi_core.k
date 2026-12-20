@@ -1,4 +1,4 @@
-namespace core;
+namespace datafile_edi_core;
 
 import std;
 
