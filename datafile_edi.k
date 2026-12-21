@@ -10,14 +10,14 @@ struct EdiEnvelope {
     last_good_offset: i64  = 0,
 }
 
-fn edi_diagnostic(rc: i64) -> const u8[:] {
+inline fn edi_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "missing_isa_envelope_start"; }
     if rc == 2 { return "unterminated_edi_segment"; }
     return "missing_iea_envelope_trailer";
 }
 
-fn read_segments(doc: const u8[:]) -> EdiEnvelope {
+inline fn read_segments(doc: const u8[:]) -> EdiEnvelope {
     if !datafile_edi_core::starts_at(doc, 0, "ISA*") {
         return EdiEnvelope { ok: false, rc: 1, last_good_offset: 0, .. };
     }
@@ -28,7 +28,7 @@ fn read_segments(doc: const u8[:]) -> EdiEnvelope {
     while pos < doc.len {
         if datafile_edi_core::starts_at(doc, pos, "IEA*") { has_iea = true; }
         var end_p = pos;
-        while end_p < doc.len && doc[end_p] != 126 { end_p += 1; } // '~'
+        while end_p >= 0 && end_p < doc.len && doc[end_p] != 126 { end_p += 1; } // '~'
         if end_p >= doc.len {
             return EdiEnvelope { ok: false, rc: 2, segment_count: segs, last_good_offset: last_good };
         }
